@@ -1,9 +1,97 @@
 # Lean Lehmer Notes
 
-关于 Lehmer 欧拉函数问题的小素因子情形的 Lean 4 形式化研究。
+Elementary Lean 4 formalizations of small-prime-factor cases of Lehmer's totient problem.
+For every natural number `k ≥ 2` and positive `n` with at most five distinct prime factors,
+we prove `k * Nat.totient n ≠ n - 1`.
 
-首次发布的源码、证明说明、依赖锁定与核验脚本将在 [publish-small-omega 分支](https://github.com/Atlas-did/lean-lehmer-notes/tree/publish-small-omega) 中审阅，再合入主分支。
+这是关于方程 **kφ(n) = n − 1** 的可复现形式化研究笔记。
+这里的 ω(n) 指**不同素因子的个数**，在 Lean 中是 `n.primeFactors.card`。
+我们形式化了已知必要条件的一个较弱版本，不声称新的数学下界，也没有解决 Lehmer 猜想。
 
-核心结果：任意自然数 k≥2，正整数 n 若满足 ω(n)≤5，则 kφ(n)≠n−1。这里 ω 指不同素因子的个数。
+## 已证明的范围
 
-这是已知必要条件的形式化，不是 Lehmer 猜想或平台无界题目的完整解答。
+| 条件 | 结论 | Lean 声明 |
+| --- | --- | --- |
+| n > 0，k ≥ 2，ω(n) ≤ 5 | kφ(n) ≠ n − 1 | `LehmerK.k_totient_ne_of_small_omega` |
+| n > 1，n 为合数，ω(n) ≤ 5 | φ(n) ∤ n − 1 | `LehmerK.totient_not_dvd_pred` |
+| n > 0，k ≥ 2，kφ(n) = n − 1 | ω(n) ≥ 6 | `LehmerK.six_le_prime_factors_card` |
+| n 为奇数，ω(n) ≤ 5 | 384n ≤ 1001φ(n) | `LehmerK.totient_lower_bound` |
+| n > 2，k ≥ 2，kφ(n) = n − 1 | n 为奇数 | `odd_of_k_totient_eq` |
+| n > 0，k ≥ 1，kφ(n) = n − 1 | n 无平方因子 | `squarefree_of_k_totient_eq` |
+
+统一定理不要求预先假设 n 是奇数、无平方因子，也不要求调用者排列素因子。
+此外保留了二、三、四、五素因子的具体证明，以及 A037225 的受限推论。
+
+```lean
+import LehmerResearch
+
+example {n k : ℕ} (hk : 2 ≤ k) (hn : 0 < n)
+    (hω : n.primeFactors.card ≤ 5) : k * n.totient ≠ n - 1 :=
+  LehmerK.k_totient_ne_of_small_omega hk hn hω
+```
+
+条件有实际意义：自然数减法下 n=0 满足 `2φ(0)=0−1`；k=1 时素数满足等式；
+素数也满足 φ(n)∣n−1。因此不能随意删除正性、k≥2 或合数条件。
+
+## 复现
+
+安装 [elan](https://github.com/leanprover/elan)，并准备 Python 3。
+在仓库根目录运行：
+
+```sh
+lake exe cache get
+lake build
+python scripts/verify.py --skip-build
+```
+
+也可运行 `python scripts/verify.py`，一次完成构建和公理检查。
+Windows 上使用 `python`；若系统只提供 `python3`，请相应替换。
+首次运行需要联网获取 Lean 和 Mathlib 缓存，并需要数 GB 磁盘空间。
+
+主环境为 **Lean 4.36.0 / Mathlib v4.36.0**，依赖提交由 `lake-manifest.json` 锁定。
+核验脚本构建默认目标，再检查 `AxiomAudit.lean` 中列出的每条定理和引理。
+公理白名单为 `propext`、`Classical.choice`、`Quot.sound`；检查器遇到缺失输出、
+额外公理或编译失败都会返回非零退出码。部分旧证明有 tactic 弃用或冗余警告。
+
+GitHub CI 配置模板见 [docs/lean-ci.yml](docs/lean-ci.yml)。首次发布使用的令牌
+无法写入工作流路径，GitHub 返回 403，因此远程 CI **尚未启用**。
+有工作流写入权限的维护者可将模板放到 `.github/workflows/lean.yml` 后提交，
+CI 将在 PR 中独立构建并检查公理。当前通过的是本地核验。
+
+`standalone/KPhiSmallOmega.lean` 是仅导入 Mathlib 的完整导出，适合在另一套环境中复核：
+
+```sh
+lake env lean standalone/KPhiSmallOmega.lean
+```
+
+它包含统一主定理及其依赖，不包含 `KPhi.lean` 的独立分情况证明。
+本地还在 Lean 4.33.1 / 对应 Mathlib 环境中核验了这份完整导出；
+具体证据见 [验证记录](docs/verification.md)。
+
+## 阅读顺序
+
+1. [证明思路](docs/proof.md)：k=2 的有限分支、乘积界、任意 k 的升级。
+2. `Lehmer2.lean` → `Lehmer3.lean` → `Lehmer4.lean` → `Lehmer5.lean`。
+3. `LehmerSmallOmega.lean`：把排序后的具体素数结果封装为 ω≤5 的结论。
+4. `KPhiSmallOmega.lean`：统一处理任意 k≥2，并推出整除形式。
+5. `Structure.lean`、`KPhi.lean`：结构性质与任意 k 的二、三、四素因子证明。
+
+## 与平台提交的关系
+
+这是自己的研究仓库。当前结果为 A037225 提供了 **ω(2n+1)≤5 条件下**的结论。
+Left to Solve 上相应无界题目没有这项条件，因此当前证明不能充当其完整解答。
+编译通过验证的是这里明确写出的 Lean 命题，不代表平台已接受或计分。
+后续若向平台提交，需要逐字核对目标、依赖、公理和对应版本，并通过平台 checker。
+
+下一步可继续优化证明的可读性、对照文献和寻找适合上游复用的引理。
+将 ω≤5 扩展到更大有限范围也只是加强必要条件，不会自动消除无界缺口。
+
+## 来源与许可
+
+数学背景：[Lehmer's totient problem](https://en.wikipedia.org/wiki/Lehmer%27s_totient_problem)、
+[OEIS A037225](https://oeis.org/A037225)。这两个链接用于背景和题目定位，
+不表示本仓库已逐条重现其中引用的所有文献或最强已知界。
+
+证明使用 [Mathlib](https://github.com/leanprover-community/mathlib4) 的素性、欧拉函数、
+素因子分解与算术 tactic API。本仓库内容按 [Apache-2.0](LICENSE) 发布；
+依赖保留各自的许可与署名。
