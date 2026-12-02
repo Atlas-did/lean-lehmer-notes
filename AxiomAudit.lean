@@ -1,4 +1,6 @@
 import LehmerResearch
+import OmegaSeven
+import LehmerObstructions
 
 -- Boundary cases excluded by the hypotheses.
 example : 2 * (0 : ℕ).totient = 0 - 1 := by norm_num
@@ -51,3 +53,11 @@ example : (3 : ℕ).totient ∣ 3 - 1 := by
 #print axioms LehmerK.totient_not_dvd_pred
 #print axioms LehmerK.six_le_prime_factors_card
 #print axioms LehmerK.a037225_small_omega
+
+-- omega >= 7 (new in 0.2.0)
+#print axioms LehmerSeven.seven_le_omega
+#print axioms LehmerSeven.three_not_dvd_case
+#print axioms LehmerSeven.three_dvd_case
+#print axioms LehmerSeven.prod_ratio_le
+#print axioms LehmerObstructions.quotient_mod_three
+#print axioms LehmerObstructions.four_le_quotient_of_three_dvd

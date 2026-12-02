@@ -1,12 +1,15 @@
 # Lean Lehmer Notes
 
-Elementary Lean 4 formalizations of small-prime-factor cases of Lehmer's totient problem.
-For every natural number `k ≥ 2` and positive `n` with at most five distinct prime factors,
-we prove `k * Nat.totient n ≠ n - 1`.
+Elementary Lean 4 formalizations of Lehmer-type bounds for `kφ(n) = n − 1`.
+
+Two main results:
+
+- for every `k ≥ 2` and positive `n` with `ω(n) ≤ 5`, `k * Nat.totient n ≠ n - 1`;
+- every solution with `k ≥ 2` satisfies `ω(n) ≥ 7` (Lehmer's 1932 bound).
 
 这是关于方程 **kφ(n) = n − 1** 的可复现形式化研究笔记。
 这里的 ω(n) 指**不同素因子的个数**，在 Lean 中是 `n.primeFactors.card`。
-我们形式化了已知必要条件的一个较弱版本，不声称新的数学下界，也没有解决 Lehmer 猜想。
+ω ≥ 7 是 Lehmer (1932) 的经典界；文献中 Burcsi–Czirbusz–Farkas (2011) 汇报了计算得到的更强界 ω ≥ 15，本仓库不含其形式化。我们不声称新的数学下界，也没有解决 Lehmer 猜想。
 
 ## 已证明的范围
 
@@ -14,7 +17,8 @@ we prove `k * Nat.totient n ≠ n - 1`.
 | --- | --- | --- |
 | n > 0，k ≥ 2，ω(n) ≤ 5 | kφ(n) ≠ n − 1 | `LehmerK.k_totient_ne_of_small_omega` |
 | n > 1，n 为合数，ω(n) ≤ 5 | φ(n) ∤ n − 1 | `LehmerK.totient_not_dvd_pred` |
-| n > 0，k ≥ 2，kφ(n) = n − 1 | ω(n) ≥ 6 | `LehmerK.six_le_prime_factors_card` |
+| n > 0，k ≥ 2，kφ(n) = n − 1 | ω(n) ≥ 7 | `LehmerSeven.seven_le_omega` |
+| n > 0，k ≥ 2，3 \| n，kφ(n) = n − 1 | k ≥ 4 | `LehmerObstructions.four_le_quotient_of_three_dvd` |
 | n 为奇数，ω(n) ≤ 5 | 384n ≤ 1001φ(n) | `LehmerK.totient_lower_bound` |
 | n > 2，k ≥ 2，kφ(n) = n − 1 | n 为奇数 | `odd_of_k_totient_eq` |
 | n > 0，k ≥ 1，kφ(n) = n − 1 | n 无平方因子 | `squarefree_of_k_totient_eq` |
