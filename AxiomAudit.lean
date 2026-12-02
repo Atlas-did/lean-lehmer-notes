@@ -1,5 +1,6 @@
 import LehmerResearch
 import OmegaSeven
+import OmegaEight
 import LehmerObstructions
 
 -- Boundary cases excluded by the hypotheses.
@@ -61,3 +62,9 @@ example : (3 : ℕ).totient ∣ 3 - 1 := by
 #print axioms LehmerSeven.prod_ratio_le
 #print axioms LehmerObstructions.quotient_mod_three
 #print axioms LehmerObstructions.four_le_quotient_of_three_dvd
+
+-- omega >= 8 (new in 0.4.0)
+#print axioms LehmerEight.eight_le_omega
+#print axioms LehmerEight.prime_le_thirtyseven
+#print axioms LehmerEight.seven_candidates
+#print axioms LehmerEight.prod_ratio_le7
