@@ -21,6 +21,8 @@ Two main results:
 | n > 0，k ≥ 2，3 \| n，kφ(n) = n − 1 | k ≥ 4 | `LehmerObstructions.four_le_quotient_of_three_dvd` |
 | n > 1，n 为合数，φ(n) ∣ n − 1 | ω(n) ≥ 7 | `LehmerA037225.omega_ge_seven_of_dvd` |
 | m > 1，m ≡ 1 (mod 4)，2φ(m) = m − 1 | 无平方因子 ∧ 奇 ∧ ¬3∣m ∧ ω ≥ 7 | `LehmerA037225.h4_counterexample_constraints` |
+| n > 0，2φ(n) = n − 1 | 2^(ω(n)+1) ∣ n − 1 | `LehmerA037225.pow_two_dvd_pred` |
+| n > 0，2φ(n) = n − 1，ω(n) ≥ 7 | 256 ∣ n − 1 | `LehmerA037225.h4_mod_256` |
 | n 为奇数，ω(n) ≤ 5 | 384n ≤ 1001φ(n) | `LehmerK.totient_lower_bound` |
 | n > 2，k ≥ 2，kφ(n) = n − 1 | n 为奇数 | `odd_of_k_totient_eq` |
 | n > 0，k ≥ 1，kφ(n) = n − 1 | n 无平方因子 | `squarefree_of_k_totient_eq` |
