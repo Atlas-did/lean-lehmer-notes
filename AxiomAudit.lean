@@ -66,3 +66,7 @@ example : (3 : ℕ).totient ∣ 3 - 1 := by
 -- A037225 constraints (new in 0.3.0)
 #print axioms LehmerA037225.omega_ge_seven_of_dvd
 #print axioms LehmerA037225.h4_counterexample_constraints
+
+-- 2-adic constraints
+#print axioms LehmerA037225.pow_two_dvd_pred
+#print axioms LehmerA037225.h4_mod_256

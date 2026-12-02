@@ -96,3 +96,9 @@ Lean：`LehmerA037225.omega_ge_seven_of_dvd`。
 Lean：`LehmerA037225.h4_counterexample_constraints`。
 
 这些是必要条件，不关闭任何一条猜想。
+
+### 2-adic 约束（补充）
+
+若 2φ(n)=n−1，则对每个素因子 p 有 p−1 偶，故 2^ω(n) ∣ φ(n)，
+于是 2^(ω(n)+1) ∣ n−1。若再有 ω(n)≥7，则 256 ∣ n−1。
+Lean：`LehmerA037225.pow_two_dvd_pred`、`LehmerA037225.h4_mod_256`。
