@@ -9,4 +9,4 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LehmerResearch"
-roots = ["LehmerResearch", "Lehmer2", "Lehmer3", "Lehmer4", "Lehmer5", "LehmerSmallOmega", "Structure", "KPhi", "KPhiSmallOmega", "LehmerObstructions", "OmegaSeven"]
+roots = ["LehmerResearch", "Lehmer2", "Lehmer3", "Lehmer4", "Lehmer5", "LehmerSmallOmega", "Structure", "KPhi", "KPhiSmallOmega", "LehmerObstructions", "OmegaSeven", "A037225Constraints"]
