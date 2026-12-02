@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the independently verified export.
+standalone/KPhiSmallOmega.lean -text
