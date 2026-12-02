@@ -5,7 +5,7 @@ Elementary Lean 4 formalizations of Lehmer-type bounds for `kφ(n) = n − 1`.
 Two main results:
 
 - for every `k ≥ 2` and positive `n` with `ω(n) ≤ 5`, `k * Nat.totient n ≠ n - 1`;
-- every solution with `k ≥ 2` satisfies `ω(n) ≥ 7` (Lehmer's 1932 bound).
+- every solution with `k ≥ 2` satisfies `ω(n) ≥ 8` (one better than Lehmer's 1932 bound).
 
 这是关于方程 **kφ(n) = n − 1** 的可复现形式化研究笔记。
 这里的 ω(n) 指**不同素因子的个数**，在 Lean 中是 `n.primeFactors.card`。
@@ -17,7 +17,8 @@ Two main results:
 | --- | --- | --- |
 | n > 0，k ≥ 2，ω(n) ≤ 5 | kφ(n) ≠ n − 1 | `LehmerK.k_totient_ne_of_small_omega` |
 | n > 1，n 为合数，ω(n) ≤ 5 | φ(n) ∤ n − 1 | `LehmerK.totient_not_dvd_pred` |
-| n > 0，k ≥ 2，kφ(n) = n − 1 | ω(n) ≥ 7 | `LehmerSeven.seven_le_omega` |
+| n > 0，k ≥ 2，kφ(n) = n − 1 | ω(n) ≥ 8 | `LehmerEight.eight_le_omega` |
+| n > 0，k ≥ 2，kφ(n) = n − 1 | ω(n) ≥ 7（已被上一行加强） | `LehmerSeven.seven_le_omega` |
 | n > 0，k ≥ 2，3 \| n，kφ(n) = n − 1 | k ≥ 4 | `LehmerObstructions.four_le_quotient_of_three_dvd` |
 | n 为奇数，ω(n) ≤ 5 | 384n ≤ 1001φ(n) | `LehmerK.totient_lower_bound` |
 | n > 2，k ≥ 2，kφ(n) = n − 1 | n 为奇数 | `odd_of_k_totient_eq` |

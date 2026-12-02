@@ -84,3 +84,16 @@ n>1 排除 k=0；k=1 意味着 φ(n)=n−1，由 Mathlib 的刻画知 n 为素�
 关键引理是 `max_ge_*`（k+1 个点的集合最大元不小于第 k+1 个 ≥5 的素数）。
 这是 Lehmer 1932 的经典界；Burcsi–Czirbusz–Farkas (2011) 汇报了
 计算得到的更强界 ω≥15，本仓库不包含后者的形式化。
+
+## 八、ω ≥ 8（0.4.0 新增）
+
+在 ω≥7 的基础上排除 ω=7。若 3|n，则 n/φ ≤ (3/2)·bound(6) < 3，
+与 k≥4 矛盾。故 3∤n，且 n/φ ≤ bound(7) < 3，得 k≤2，即 k=2，
+从而 n/φ = 2 + 1/φ > 2。
+
+七个 ≥5 的素数满足乘积比 > 2 时，前缀论证迫使其为
+5,7,11,13,17,19 加上 {23,29,31,37} 之一；四组均不满足 2φ = n−1。
+
+形式化：`OmegaEight.lean`（404 行，0 sorry），
+主定理 `LehmerEight.eight_le_omega`，公理仅 propext / Classical.choice / Quot.sound。
+有限枚举用内核 `decide`（120 个子集），未使用 native_decide。
